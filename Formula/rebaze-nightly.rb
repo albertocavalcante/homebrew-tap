@@ -11,11 +11,11 @@ class RebazeNightly < Formula
     if Hardware::CPU.arm?
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-darwin-arm64.tar.gz",
           using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "5553e6560e7b1b30b689715a3643ec969751b42328525671fcef2973bafa751e"
+      sha256 "7a3e76e5387b6748930ed60dc786afc5895878d54c75d984cfbfb598cb807d39"
     else
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-darwin-amd64.tar.gz",
           using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "926fce98038f4e21e018ee708f975013599ced1c52ed4f34ad2146f0c686e920"
+      sha256 "b6af47187fb956a133c9e6d41ed6b0a02c1cdfb9656c3c2f696564a2e11a01fb"
     end
   end
 
@@ -23,11 +23,11 @@ class RebazeNightly < Formula
     if Hardware::CPU.arm?
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-linux-aarch64.tar.gz",
           using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "bf31fecdba57fa1611e69479e9c36885b1929bd03281a24962a709e942197131"
+      sha256 "e1b058f50b729e928d9eadb3f493ef756e0507496895f33fcc8f16d3f8f82d16"
     else
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-linux-amd64.tar.gz",
           using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "50f6e79adb6462137af9c6ec1822b7e7941a8b9242b342bca0081a400a6c12b2"
+      sha256 "e2b650595eba9bea9b8ace6274699da2dc83ec11c604430c759ca8d9a0d861e8"
     end
   end
 
