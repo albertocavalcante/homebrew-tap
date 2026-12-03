@@ -17,9 +17,17 @@ pre-commit:
       glob: "Formula/*.rb"
       run: tools/audit-formulas.sh {staged_files}
 
+    formula-hashes:
+      glob: "Formula/*.rb"
+      run: tools/check-formula-hashes.sh {staged_files}
+
     audit-tests:
       glob: "tools/*audit-formulas*"
       run: node --test tools/test-audit-formulas.mjs
+
+    hash-check-tests:
+      glob: "tools/*check-formula-hashes*"
+      run: node --test tools/test-check-formula-hashes.mjs
 
     shell-lint:
       glob: "tools/*.sh"
