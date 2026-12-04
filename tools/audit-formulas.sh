@@ -67,6 +67,8 @@ for formula_file; do
   formula_name=${formula_name%.rb}
   case "$formula_file" in /*) ;; *) formula_file="./$formula_file" ;; esac
   cp "$formula_file" "$audit_formula_dir/$formula_name.rb"
+  # brew audit requires world-readable formulas; do not inherit a strict umask.
+  chmod 0644 "$audit_formula_dir/$formula_name.rb"
   audit_formula="$audit_tap/$formula_name"
   if [ "$supports_trust" -eq 1 ]; then
     trusted_formulas="$trusted_formulas $audit_formula"
