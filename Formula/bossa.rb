@@ -1,14 +1,12 @@
 class Bossa < Formula
   desc "Unified CLI for managing dev environment - workspaces, refs, packages"
   homepage "https://github.com/albertocavalcante/bossa"
-  version "0.1.0"
+  url "https://github.com/albertocavalcante/bossa/releases/download/v0.1.1/bossa-darwin-arm64.tar.gz"
+  sha256 "193d5a7c8e68c216d27275bd2e99df63a9db8435e97b0e95e59aef10f214a1c3"
   license "MIT"
 
   depends_on arch: :arm64
   depends_on :macos
-
-  url "https://github.com/albertocavalcante/bossa/releases/download/v#{version}/bossa-darwin-arm64.tar.gz"
-  sha256 "e24bce27338aea8291858dbde10e581d47be9ce9c745c4c61eaeb2f01ef6e159"
 
   def install
     bin.install "bossa"
