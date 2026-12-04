@@ -19,7 +19,6 @@ brew tap albertocavalcante/tap
 | **bossa**           | Unified CLI for managing dev environment - workspaces, refs, packages | `brew install albertocavalcante/tap/bossa`           |
 | **gvy**             | Tools for Apache Groovy (Language Server, utilities)                  | `brew install albertocavalcante/tap/gvy`             |
 | **copybara**        | Tool for transforming and moving code between repositories            | `brew install albertocavalcante/tap/copybara`        |
-| **reapictl**        | Provider-neutral CLI for debugging Remote Execution API deployments   | `brew install albertocavalcante/tap/reapictl`        |
 | **slack**           | CLI using xoxc/cookie browser session auth                            | `brew install albertocavalcante/tap/slack`           |
 
 ## Usage
@@ -120,20 +119,6 @@ slack history CRH3QF91B -n 20
 slack search "deploy failed"
 ```
 
-### reapictl
-
-```bash
-brew install albertocavalcante/tap/reapictl
-reapictl version
-reapictl doctor --endpoint grpcs://example.invalid:443
-```
-
-Current caveat:
-
-- this formula builds from the Git source repo
-- `reapictl` is private right now, so installs require GitHub access on the
-  machine running Homebrew
-
 ## Development
 
 ```bash
@@ -164,7 +149,6 @@ node --test tools/test-audit-formulas.mjs
 - [antlers](https://github.com/albertocavalcante/antlers) - Native JVM dependency resolver
 - [bossa](https://github.com/albertocavalcante/bossa) - Dev environment CLI
 - [gvy](https://github.com/albertocavalcante/gvy) - Tools for Apache Groovy
-- [reapictl](https://github.com/albertocavalcante/reapictl) - REAPI operator and debugging CLI
 - [copybara](https://github.com/google/copybara) - Code transformation tool (native binaries from fork)
 - [rebaze](https://github.com/albertocavalcante/rebaze) - Build system migration tool
 - [slack-cli](https://github.com/albertocavalcante/slack-cli) - Slack CLI with browser session auth
