@@ -13,7 +13,9 @@ for formula_file; do
     echo "Formula is not a readable file: $formula_file" >&2
     exit 2
   fi
-  if grep -nEi 'sha256[[:space:]]+"(0{64}|[^"]*PLACEHOLDER[^"]*)"' "$formula_file" >&2; then
+  # Any sha256 value (source, bottle or per-platform), single or double quoted,
+  # outside a comment.
+  if grep -nEi "^[^#]*sha256[^#]*[\"'](0{64}|[^\"']*PLACEHOLDER[^\"']*)[\"']" "$formula_file" >&2; then
     echo "$formula_file: placeholder sha256 value; use the real release checksum" >&2
     status=1
   fi

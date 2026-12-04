@@ -11,12 +11,16 @@ const script = fileURLToPath(
 );
 const real = "a".repeat(64);
 
-function check(t, sha) {
+function checkBody(t, body) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "formula hashes "));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const file = path.join(root, "example.rb");
-  fs.writeFileSync(file, `class Example < Formula\n  sha256 "${sha}"\nend\n`);
+  fs.writeFileSync(file, `class Example < Formula\n${body}\nend\n`);
   return spawnSync("sh", [script, file], { encoding: "utf8" });
+}
+
+function check(t, sha) {
+  return checkBody(t, `  sha256 "${sha}"`);
 }
 
 test("accepts a real sha256", (t) => {
@@ -35,4 +39,24 @@ test("rejects a PLACEHOLDER sha256", (t) => {
 
 test("requires at least one argument", () => {
   assert.equal(spawnSync("sh", [script]).status, 2);
+});
+
+const zero = "0".repeat(64);
+
+test("rejects an all-zero bottle sha256", (t) => {
+  const body = `  bottle do\n    sha256 cellar: :any, arm64_sonoma: "${zero}"\n  end`;
+  assert.equal(checkBody(t, body).status, 1);
+});
+
+test("rejects an all-zero single-quoted sha256", (t) => {
+  assert.equal(checkBody(t, `  sha256 '${zero}'`).status, 1);
+});
+
+test("ignores placeholders in comments", (t) => {
+  const body = `  # sha256 "${zero}"\n  sha256 "${real}" # was "${zero}"`;
+  assert.equal(checkBody(t, body).status, 0);
+});
+
+test("reports an unreadable formula path", () => {
+  assert.equal(spawnSync("sh", [script, "/nonexistent/example.rb"]).status, 2);
 });

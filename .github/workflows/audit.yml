@@ -3,10 +3,10 @@ name: Audit formulas
 on:
   pull_request:
   push:
+    branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: audit-${{ github.event.pull_request.number || github.ref }}
@@ -28,8 +28,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - uses: Homebrew/actions/setup-homebrew@b4c226ae32acab42c7c2c0745ad224a1e9958022 # 2026.11.30.1
-      - name: Test checksum check
-        run: node --test tools/test-check-formula-hashes.mjs
+      - name: Test tap tools
+        run: node --test tools/test-check-formula-hashes.mjs tools/test-audit-formulas.mjs
       - name: Select formulas
         id: select
         shell: bash
