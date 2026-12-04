@@ -1,7 +1,7 @@
 class RebazeNightly < Formula
   desc "CLI tool to migrate projects to Bazel (nightly build)"
   homepage "https://github.com/albertocavalcante/rebaze"
-  version "nightly-5939ee8"
+  version "nightly-f88615c"
   license "Apache-2.0"
 
   # Private repository - requires HOMEBREW_GITHUB_API_TOKEN environment variable
@@ -11,11 +11,11 @@ class RebazeNightly < Formula
     if Hardware::CPU.arm?
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-darwin-arm64.tar.gz",
           using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "368d1adebfc159d7847717170f6b44ce2144b442b0320abce35fe736cd078636"
+      sha256 "841365488e5c299af1e467606f7022fb1a348108fbf1085d445ed56791f38588"
     else
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-darwin-amd64.tar.gz",
           using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "ccff148e0145b2d9634bba761001e09f2ab4eb2c2d4ea5bab6c3cfc0493fddfa"
+      sha256 "5b1046450028db3e8c3202666166535e84f928338f3479a928007dd92839c86e"
     end
   end
 
@@ -23,11 +23,11 @@ class RebazeNightly < Formula
     if Hardware::CPU.arm?
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-linux-aarch64.tar.gz",
           using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "9e6e5abde378417bb4f17743c520c7d9ffd2e595265e61b74a323c24193d6b4a"
+      sha256 "b783c794d077feefb506927d5a352e46c29abdb551d3304ed75e46df5aadeb94"
     else
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-linux-amd64.tar.gz",
           using: GitHubPrivateRepositoryReleaseDownloadStrategy
-      sha256 "2debe75493f6c8a9840350c8b7fcf1c04487c37b8b887ec26209e506bbbee28a"
+      sha256 "bb32beabb7977c0afb748f1254f09b099ff3eb795cf322558f9feceae9942300"
     end
   end
 
