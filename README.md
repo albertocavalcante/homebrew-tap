@@ -10,22 +10,20 @@ brew tap albertocavalcante/tap
 
 ## Available Formulas
 
-| Formula             | Description                                                              | Install                                              |
-| ------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------- |
-| **antlers**         | Polyglot native dependency resolver for JVM ecosystems                   | `brew install albertocavalcante/tap/antlers`         |
-| **antlers-nightly** | Antlers nightly build (prebuilt binaries, auto-updated)                  | `brew install albertocavalcante/tap/antlers-nightly` |
-| **bazelle**         | Polyglot Gazelle CLI for Bazel BUILD file generation                     | `brew install albertocavalcante/tap/bazelle`         |
-| **rebaze**          | CLI tool to migrate projects to Bazel                                    | `brew install albertocavalcante/tap/rebaze`          |
-| **rebaze-nightly**  | Rebaze nightly build (prebuilt binaries, auto-updated)                   | `brew install albertocavalcante/tap/rebaze-nightly`  |
-| **bossa**           | Unified CLI for managing dev environment - workspaces, refs, packages    | `brew install albertocavalcante/tap/bossa`           |
-| **gvy**             | Tools for Apache Groovy (Language Server, utilities)                     | `brew install albertocavalcante/tap/gvy`             |
-| **gomodfmt**        | Opinionated formatter for go.mod files                                   | `brew install albertocavalcante/tap/gomodfmt`        |
-| **mdxfmt-nightly**  | MDX/Markdown formatter (nightly build, prebuilt binaries, auto-updated)  | `brew install albertocavalcante/tap/mdxfmt-nightly`  |
-| **copybara**        | Tool for transforming and moving code between repositories               | `brew install albertocavalcante/tap/copybara`        |
-| **katharsis**       | macOS menu bar app that purifies external drives of AppleDouble metadata | `brew install albertocavalcante/tap/katharsis`       |
-| **reapictl**        | Provider-neutral CLI for debugging Remote Execution API deployments      | `brew install albertocavalcante/tap/reapictl`        |
-| **slack**           | CLI using xoxc/cookie browser session auth                               | `brew install albertocavalcante/tap/slack`           |
-| **tfc**             | Automation CLI for HCP Terraform and Terraform Cloud                     | `brew install albertocavalcante/tap/tfc`             |
+| Formula             | Description                                                             | Install                                              |
+| ------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
+| **antlers**         | Polyglot native dependency resolver for JVM ecosystems                  | `brew install albertocavalcante/tap/antlers`         |
+| **antlers-nightly** | Antlers nightly build (prebuilt binaries, auto-updated)                 | `brew install albertocavalcante/tap/antlers-nightly` |
+| **rebaze**          | CLI tool to migrate projects to Bazel                                   | `brew install albertocavalcante/tap/rebaze`          |
+| **rebaze-nightly**  | Rebaze nightly build (prebuilt binaries, auto-updated)                  | `brew install albertocavalcante/tap/rebaze-nightly`  |
+| **bossa**           | Unified CLI for managing dev environment - workspaces, refs, packages   | `brew install albertocavalcante/tap/bossa`           |
+| **gvy**             | Tools for Apache Groovy (Language Server, utilities)                    | `brew install albertocavalcante/tap/gvy`             |
+| **gomodfmt**        | Opinionated formatter for go.mod files                                  | `brew install albertocavalcante/tap/gomodfmt`        |
+| **mdxfmt-nightly**  | MDX/Markdown formatter (nightly build, prebuilt binaries, auto-updated) | `brew install albertocavalcante/tap/mdxfmt-nightly`  |
+| **copybara**        | Tool for transforming and moving code between repositories              | `brew install albertocavalcante/tap/copybara`        |
+| **reapictl**        | Provider-neutral CLI for debugging Remote Execution API deployments     | `brew install albertocavalcante/tap/reapictl`        |
+| **slack**           | CLI using xoxc/cookie browser session auth                              | `brew install albertocavalcante/tap/slack`           |
+| **tfc**             | Automation CLI for HCP Terraform and Terraform Cloud                    | `brew install albertocavalcante/tap/tfc`             |
 
 ## Usage
 
@@ -61,13 +59,6 @@ rebaze analyze /path/to/project
 
 # Update
 brew upgrade rebaze
-```
-
-### bazelle
-
-```bash
-brew install albertocavalcante/tap/bazelle
-bazelle update /path/to/your/project
 ```
 
 ### bossa
@@ -145,13 +136,6 @@ brew install albertocavalcante/tap/copybara
 copybara --help
 ```
 
-### katharsis
-
-```bash
-brew install albertocavalcante/tap/katharsis
-# Launch from Applications or menu bar
-```
-
 ### slack
 
 ```bash
@@ -216,12 +200,10 @@ node --test tools/test-audit-formulas.mjs
 ## Links
 
 - [antlers](https://github.com/albertocavalcante/antlers) - Native JVM dependency resolver
-- [bazelle](https://github.com/albertocavalcante/bazelle) - Polyglot Gazelle CLI
 - [bossa](https://github.com/albertocavalcante/bossa) - Dev environment CLI
 - [gvy](https://github.com/albertocavalcante/gvy) - Tools for Apache Groovy
 - [gomodfmt](https://github.com/albertocavalcante/gomodfmt) - go.mod formatter
 - [mdxfmt](https://github.com/albertocavalcante/mdxfmt) - MDX/Markdown formatter
-- [katharsis](https://github.com/albertocavalcante/katharsis) - AppleDouble metadata cleaner
 - [reapictl](https://github.com/albertocavalcante/reapictl) - REAPI operator and debugging CLI
 - [copybara](https://github.com/google/copybara) - Code transformation tool (native binaries from fork)
 - [rebaze](https://github.com/albertocavalcante/rebaze) - Build system migration tool
