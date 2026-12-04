@@ -10,20 +10,17 @@ brew tap albertocavalcante/tap
 
 ## Available Formulas
 
-| Formula             | Description                                                             | Install                                              |
-| ------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------- |
-| **antlers**         | Polyglot native dependency resolver for JVM ecosystems                  | `brew install albertocavalcante/tap/antlers`         |
-| **antlers-nightly** | Antlers nightly build (prebuilt binaries, auto-updated)                 | `brew install albertocavalcante/tap/antlers-nightly` |
-| **rebaze**          | CLI tool to migrate projects to Bazel                                   | `brew install albertocavalcante/tap/rebaze`          |
-| **rebaze-nightly**  | Rebaze nightly build (prebuilt binaries, auto-updated)                  | `brew install albertocavalcante/tap/rebaze-nightly`  |
-| **bossa**           | Unified CLI for managing dev environment - workspaces, refs, packages   | `brew install albertocavalcante/tap/bossa`           |
-| **gvy**             | Tools for Apache Groovy (Language Server, utilities)                    | `brew install albertocavalcante/tap/gvy`             |
-| **gomodfmt**        | Opinionated formatter for go.mod files                                  | `brew install albertocavalcante/tap/gomodfmt`        |
-| **mdxfmt-nightly**  | MDX/Markdown formatter (nightly build, prebuilt binaries, auto-updated) | `brew install albertocavalcante/tap/mdxfmt-nightly`  |
-| **copybara**        | Tool for transforming and moving code between repositories              | `brew install albertocavalcante/tap/copybara`        |
-| **reapictl**        | Provider-neutral CLI for debugging Remote Execution API deployments     | `brew install albertocavalcante/tap/reapictl`        |
-| **slack**           | CLI using xoxc/cookie browser session auth                              | `brew install albertocavalcante/tap/slack`           |
-| **tfc**             | Automation CLI for HCP Terraform and Terraform Cloud                    | `brew install albertocavalcante/tap/tfc`             |
+| Formula             | Description                                                           | Install                                              |
+| ------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
+| **antlers**         | Polyglot native dependency resolver for JVM ecosystems                | `brew install albertocavalcante/tap/antlers`         |
+| **antlers-nightly** | Antlers nightly build (prebuilt binaries, auto-updated)               | `brew install albertocavalcante/tap/antlers-nightly` |
+| **rebaze**          | CLI tool to migrate projects to Bazel                                 | `brew install albertocavalcante/tap/rebaze`          |
+| **rebaze-nightly**  | Rebaze nightly build (prebuilt binaries, auto-updated)                | `brew install albertocavalcante/tap/rebaze-nightly`  |
+| **bossa**           | Unified CLI for managing dev environment - workspaces, refs, packages | `brew install albertocavalcante/tap/bossa`           |
+| **gvy**             | Tools for Apache Groovy (Language Server, utilities)                  | `brew install albertocavalcante/tap/gvy`             |
+| **copybara**        | Tool for transforming and moving code between repositories            | `brew install albertocavalcante/tap/copybara`        |
+| **reapictl**        | Provider-neutral CLI for debugging Remote Execution API deployments   | `brew install albertocavalcante/tap/reapictl`        |
+| **slack**           | CLI using xoxc/cookie browser session auth                            | `brew install albertocavalcante/tap/slack`           |
 
 ## Usage
 
@@ -107,28 +104,6 @@ is tracked in [gvy#1675](https://github.com/albertocavalcante/gvy/issues/1675).
 For packaging-only fixes, increment the Homebrew revision so existing installations
 upgrade; reset the revision when updating the upstream release version.
 
-### gomodfmt
-
-```bash
-brew install albertocavalcante/tap/gomodfmt
-gomodfmt --help
-```
-
-### mdxfmt
-
-```bash
-# Install nightly (prebuilt binaries)
-brew install albertocavalcante/tap/mdxfmt-nightly
-
-# Format files
-mdxfmt -w .
-mdxfmt -l .
-mdxfmt -d file.md
-
-# Update
-brew upgrade mdxfmt-nightly
-```
-
 ### copybara
 
 ```bash
@@ -158,19 +133,6 @@ Current caveat:
 - this formula builds from the Git source repo
 - `reapictl` is private right now, so installs require GitHub access on the
   machine running Homebrew
-
-### tfc
-
-```bash
-brew install albertocavalcante/tap/tfc
-tfc help
-```
-
-Current caveat:
-
-- this formula builds from the Git source repo
-- `tfc` is private right now, so installs require GitHub access on the machine
-  running Homebrew
 
 ## Development
 
@@ -202,10 +164,7 @@ node --test tools/test-audit-formulas.mjs
 - [antlers](https://github.com/albertocavalcante/antlers) - Native JVM dependency resolver
 - [bossa](https://github.com/albertocavalcante/bossa) - Dev environment CLI
 - [gvy](https://github.com/albertocavalcante/gvy) - Tools for Apache Groovy
-- [gomodfmt](https://github.com/albertocavalcante/gomodfmt) - go.mod formatter
-- [mdxfmt](https://github.com/albertocavalcante/mdxfmt) - MDX/Markdown formatter
 - [reapictl](https://github.com/albertocavalcante/reapictl) - REAPI operator and debugging CLI
 - [copybara](https://github.com/google/copybara) - Code transformation tool (native binaries from fork)
 - [rebaze](https://github.com/albertocavalcante/rebaze) - Build system migration tool
 - [slack-cli](https://github.com/albertocavalcante/slack-cli) - Slack CLI with browser session auth
-- [tfc](https://github.com/albertocavalcante/tfc) - Terraform Cloud automation CLI
