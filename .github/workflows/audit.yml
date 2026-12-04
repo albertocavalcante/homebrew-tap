@@ -35,6 +35,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # A pull request runs on a merge commit whose first parent is the
+          # current base branch; base.sha can be older and drag in base changes.
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            BASE_SHA="$(git rev-parse "$HEAD_SHA^1")"
+          fi
           # Manual runs, new branches, and unreachable bases check every formula.
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ||
             "$BASE_SHA" =~ ^0+$ ||
