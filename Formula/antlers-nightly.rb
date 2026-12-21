@@ -1,27 +1,27 @@
 class AntlersNightly < Formula
   desc "Polyglot native dependency resolver for JVM ecosystems (nightly build)"
   homepage "https://github.com/albertocavalcante/antlers"
-  version "nightly-c3b269d"
+  version "nightly-da30ad0"
   license any_of: ["Apache-2.0", "MIT"]
 
   # Auto-updated by CI - do not edit manually
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/albertocavalcante/antlers/releases/download/nightly/antlers-darwin-arm64.tar.gz"
-      sha256 "e89454d85ad9ca834f1a3932f4af04124da2430706fc2daa1aacaafc0815368a"
+      sha256 "d3b4cba0c2f1f9fda0d28be522eb427e52a87486a04ec8e32be46c363fb85097"
     else
       url "https://github.com/albertocavalcante/antlers/releases/download/nightly/antlers-darwin-amd64.tar.gz"
-      sha256 "423f054c1104e40d70b796b27221afda30a80311e18e6e6418668ae2bce8c973"
+      sha256 "c741837bba0e9057b0da990e674ab93ab98ef95d838dca6f87304b74a809ed41"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/albertocavalcante/antlers/releases/download/nightly/antlers-linux-aarch64.tar.gz"
-      sha256 "e9279d1e15b6bee9ddb0a350f7e890c6c39eac5ee3bc9973fef6ecbc118c0001"
+      sha256 "b9e6bb09a2dd188391d909f3ce3d61a3c7c03de96577d6114e9cd56ad8a8fc92"
     else
       url "https://github.com/albertocavalcante/antlers/releases/download/nightly/antlers-linux-amd64.tar.gz"
-      sha256 "42790617c035863dd8c9233ab82851181b892f25229159e7b495741c4b9562e8"
+      sha256 "d608a5f3941c7cf652b2650a7aaa40a625e545037f077b0b59c5c61030acad5c"
     end
   end
 
