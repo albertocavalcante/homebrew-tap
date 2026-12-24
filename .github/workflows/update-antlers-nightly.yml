@@ -46,14 +46,19 @@ jobs:
           echo "Linux AMD64:  $LINUX_AMD64_SHA"
 
       - name: Update formula
+        env:
+          DARWIN_ARM64_SHA: ${{ steps.hashes.outputs.darwin_arm64 }}
+          DARWIN_AMD64_SHA: ${{ steps.hashes.outputs.darwin_amd64 }}
+          LINUX_ARM64_SHA: ${{ steps.hashes.outputs.linux_arm64 }}
+          LINUX_AMD64_SHA: ${{ steps.hashes.outputs.linux_amd64 }}
         run: |
           FORMULA="Formula/antlers-nightly.rb"
 
           # Update each SHA256 using the comment markers
-          sed -i 's/sha256 "[a-f0-9]\{64\}" # darwin-arm64/sha256 "${{ steps.hashes.outputs.darwin_arm64 }}" # darwin-arm64/' "$FORMULA"
-          sed -i 's/sha256 "[a-f0-9]\{64\}" # darwin-amd64/sha256 "${{ steps.hashes.outputs.darwin_amd64 }}" # darwin-amd64/' "$FORMULA"
-          sed -i 's/sha256 "[a-f0-9]\{64\}" # linux-arm64/sha256 "${{ steps.hashes.outputs.linux_arm64 }}" # linux-arm64/' "$FORMULA"
-          sed -i 's/sha256 "[a-f0-9]\{64\}" # linux-amd64/sha256 "${{ steps.hashes.outputs.linux_amd64 }}" # linux-amd64/' "$FORMULA"
+          sed -i "s/sha256 \"[a-f0-9]\{64\}\" # darwin-arm64/sha256 \"${DARWIN_ARM64_SHA}\" # darwin-arm64/" "$FORMULA"
+          sed -i "s/sha256 \"[a-f0-9]\{64\}\" # darwin-amd64/sha256 \"${DARWIN_AMD64_SHA}\" # darwin-amd64/" "$FORMULA"
+          sed -i "s/sha256 \"[a-f0-9]\{64\}\" # linux-arm64/sha256 \"${LINUX_ARM64_SHA}\" # linux-arm64/" "$FORMULA"
+          sed -i "s/sha256 \"[a-f0-9]\{64\}\" # linux-amd64/sha256 \"${LINUX_AMD64_SHA}\" # linux-amd64/" "$FORMULA"
 
       - name: Check for changes
         id: changes
