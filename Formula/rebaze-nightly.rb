@@ -1,26 +1,26 @@
 class RebazeNightly < Formula
   desc "CLI tool to migrate projects to Bazel (nightly build)"
   homepage "https://github.com/albertocavalcante/rebaze"
-  version "nightly-b361dbe"
+  version "nightly-a234578"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-darwin-arm64.tar.gz"
-      sha256 "d27e1cc66b2fd4e6a781e745b92e9253a4f0f1c65654c283570873871b771a7c"
+      sha256 "db733e5438a0488e093a0b03de8cf4c408815af9d1b179778a531742cc5646a5"
     else
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-darwin-amd64.tar.gz"
-      sha256 "e9f80577d4e2e18d7dfad0e3ff89bb35cc07b16153262d8eae685b90d983d47b"
+      sha256 "c6a38a8315393a041b0c31c53f4a680a750a166f4f23bb3b4b93c4ac607f02de"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-linux-aarch64.tar.gz"
-      sha256 "d521621702e606e631758fe2d3281a169a1cfe49f9de1814270a0ade55dae34f"
+      sha256 "229c60ac2fc0afcf8075868be1120f1214f7d32e2328cf6989e4d79d7b20a54e"
     else
       url "https://github.com/albertocavalcante/rebaze/releases/download/nightly/rebaze-linux-amd64.tar.gz"
-      sha256 "a233d7a33cda8feb70b72063645f8433034a4ee76d0617edcd24ced390e9bb16"
+      sha256 "79f38b42acb028430db57687282de8071f928a671d6409e6ea852b9ede738a46"
     end
   end
 
