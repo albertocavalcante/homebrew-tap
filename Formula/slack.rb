@@ -1,7 +1,7 @@
 class Slack < Formula
   desc "CLI using xoxc/cookie browser session auth"
   homepage "https://github.com/albertocavalcante/slack-cli"
-  version "0.1.0"
+  version = "0.1.0"
   license "MIT"
 
   on_macos do
