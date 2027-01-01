@@ -4,23 +4,24 @@ Homebrew tap for tools and apps by [@albertocavalcante](https://github.com/alber
 
 ## Installation
 
-```bash
-brew tap albertocavalcante/tap
-```
+Run the command for the tool you want. Homebrew adds the tap automatically.
+If Homebrew asks about trust, check the formula name before confirming.
 
 ## Available Formulas
 
-| Formula             | Description                                                           | Install                                              |
-| ------------------- | --------------------------------------------------------------------- | ---------------------------------------------------- |
-| **antlers**         | Polyglot native dependency resolver for JVM ecosystems                | `brew install albertocavalcante/tap/antlers`         |
-| **antlers-nightly** | Antlers nightly build (prebuilt binaries, auto-updated)               | `brew install albertocavalcante/tap/antlers-nightly` |
-| **rebaze**          | CLI tool to migrate projects to Bazel                                 | `brew install albertocavalcante/tap/rebaze`          |
-| **rebaze-nightly**  | Rebaze nightly build (prebuilt binaries, auto-updated)                | `brew install albertocavalcante/tap/rebaze-nightly`  |
-| **bossa**           | Unified CLI for managing dev environment - workspaces, refs, packages | `brew install albertocavalcante/tap/bossa`           |
-| **gvy**             | Tools for Apache Groovy (Language Server, utilities)                  | `brew install albertocavalcante/tap/gvy`             |
-| **copybara**        | Tool for transforming and moving code between repositories            | `brew install albertocavalcante/tap/copybara`        |
-| **sky**             | Prebuilt Starlark tools for the terminal and editor (RC)              | `brew install albertocavalcante/tap/sky`             |
-| **slack**           | CLI using xoxc/cookie browser session auth                            | `brew install albertocavalcante/tap/slack`           |
+| Formula         | What you get                                          | Install                                              |
+| --------------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| antlers         | JVM dependency resolver, built from source            | `brew install albertocavalcante/tap/antlers`         |
+| antlers-nightly | Prebuilt Antlers nightly                              | `brew install albertocavalcante/tap/antlers-nightly` |
+| bossa           | Development environment manager for Apple silicon     | `brew install albertocavalcante/tap/bossa`           |
+| bossa-nightly   | Prebuilt Bossa nightly                                | `brew install albertocavalcante/tap/bossa-nightly`   |
+| copybara        | Repository migration tool for Apple silicon and Linux | `brew install albertocavalcante/tap/copybara`        |
+| gvy             | Groovy language server and VS Code extension          | `brew install albertocavalcante/tap/gvy`             |
+| rebaze          | Bazel migration tool, built from source               | `brew install albertocavalcante/tap/rebaze`          |
+| rebaze-nightly  | Prebuilt Rebaze nightly                               | `brew install albertocavalcante/tap/rebaze-nightly`  |
+| sky             | Prebuilt Starlark toolkit (release candidate)         | `brew install albertocavalcante/tap/sky`             |
+
+Choose either the regular or the nightly formula for a tool. They install the same commands.
 
 ## Usage
 
@@ -127,12 +128,7 @@ the tap has a newer version.
 
 ### slack
 
-```bash
-brew install albertocavalcante/tap/slack
-slack setup
-slack history CRH3QF91B -n 20
-slack search "deploy failed"
-```
+The release files for this formula are no longer publicly downloadable.
 
 ## Development
 
@@ -167,4 +163,3 @@ node --test tools/test-audit-formulas.mjs
 - [copybara](https://github.com/google/copybara) - Code transformation tool (native binaries from fork)
 - [rebaze](https://github.com/albertocavalcante/rebaze) - Build system migration tool
 - [sky](https://github.com/albertocavalcante/sky) - Starlark toolkit
-- [slack-cli](https://github.com/albertocavalcante/slack-cli) - Slack CLI with browser session auth
