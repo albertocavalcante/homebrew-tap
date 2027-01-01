@@ -19,6 +19,7 @@ brew tap albertocavalcante/tap
 | **bossa**           | Unified CLI for managing dev environment - workspaces, refs, packages | `brew install albertocavalcante/tap/bossa`           |
 | **gvy**             | Tools for Apache Groovy (Language Server, utilities)                  | `brew install albertocavalcante/tap/gvy`             |
 | **copybara**        | Tool for transforming and moving code between repositories            | `brew install albertocavalcante/tap/copybara`        |
+| **sky**             | Prebuilt Starlark tools for the terminal and editor (RC)              | `brew install albertocavalcante/tap/sky`             |
 | **slack**           | CLI using xoxc/cookie browser session auth                            | `brew install albertocavalcante/tap/slack`           |
 
 ## Usage
@@ -110,6 +111,20 @@ brew install albertocavalcante/tap/copybara
 copybara --help
 ```
 
+### sky
+
+Install the [Sky release candidate](https://github.com/albertocavalcante/sky/releases)
+on macOS or Linux (ARM64 or x86-64). The package includes the language server
+and debugger. You don't need Go.
+
+```bash
+brew install albertocavalcante/tap/sky
+sky repl -e '[x * x for x in range(5)]'
+```
+
+Expect `[0, 1, 4, 9, 16]`. Run `brew upgrade albertocavalcante/tap/sky` when
+the tap has a newer version.
+
 ### slack
 
 ```bash
@@ -151,4 +166,5 @@ node --test tools/test-audit-formulas.mjs
 - [gvy](https://github.com/albertocavalcante/gvy) - Tools for Apache Groovy
 - [copybara](https://github.com/google/copybara) - Code transformation tool (native binaries from fork)
 - [rebaze](https://github.com/albertocavalcante/rebaze) - Build system migration tool
+- [sky](https://github.com/albertocavalcante/sky) - Starlark toolkit
 - [slack-cli](https://github.com/albertocavalcante/slack-cli) - Slack CLI with browser session auth
